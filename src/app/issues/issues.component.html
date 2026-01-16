@@ -1,0 +1,31 @@
+ <div class="container text-center">
+    <h2 class="text-center">Lista de Incidencias</h2>
+  
+    <div class="text-center">
+      <a class="btn btn-primary" routerLink="add">Crear Incidencia</a>
+    </div>
+  
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of issues">
+          <td><a [routerLink]="['details', i.id]">{{i.title}}</a></td>
+          <td>
+            <button class="btn btn-sm btn-primary me-2" [routerLink]="['edit', i.id]" routerLinkActive="active">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteIssue(i.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <div class="container mt-4">
+
+    <router-outlet></router-outlet>
+
+    </div>
+  </div>

@@ -1,0 +1,40 @@
+<form (ngSubmit)="save()">
+
+  <div class="form-group mb-3">
+    <label for="title">
+      {{ isEditMode ? 'Editar incidencia' : 'Crear incidencia' }}
+    </label>
+    <input
+      type="text"
+      class="form-control"
+      id="title"
+      name="title"
+      [(ngModel)]="issue.title"
+      required
+    >
+  </div>
+
+  <div class="form-group mb-3">
+    <label for="description">Descripción:</label>
+    <textarea
+      class="form-control"
+      id="description"
+      name="description"
+      rows="4"
+      [(ngModel)]="issue.description"
+      required
+    ></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    {{ isEditMode ? 'Guardar cambios' : 'Crear incidencia' }}
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-secondary ms-2"
+    [routerLink]="['/issues']">
+    Cancelar
+  </button>
+
+</form>
